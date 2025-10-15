@@ -8,6 +8,8 @@
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
     "seed": "node src/config/seed.js",
+    "seed:demo": "node src/scripts/seedDemoUsers.js",
+    "seed:all": "node src/scripts/seedAll.js",
     "test": "jest --coverage",
     "lint": "eslint src/"
   },

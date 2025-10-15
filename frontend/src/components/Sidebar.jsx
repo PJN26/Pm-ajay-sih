@@ -10,6 +10,9 @@ import {
   FileText,
   User,
   BarChart3,
+  TrendingUp,
+  Link2,
+  ClipboardCheck,
 } from 'lucide-react';
 
 const Sidebar = () => {
@@ -18,16 +21,23 @@ const Sidebar = () => {
   const navigation = [
     { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard, roles: ['all'] },
     { name: 'Analytics', href: '/analytics', icon: BarChart3, roles: ['all'] },
-    { name: 'Agencies', href: '/agencies', icon: Building2, roles: ['all'] },
+    { name: 'Agency Portal', href: '/agency-portal', icon: ClipboardCheck, roles: ['Agency User'] },
+    { name: 'Agencies', href: '/agencies', icon: Building2, roles: ['all'], exclude: ['Agency User'] },
     { name: 'Projects', href: '/projects', icon: FolderKanban, roles: ['all'] },
-    { name: 'Fund Flow', href: '/fund-flow', icon: DollarSign, roles: ['all'] },
+    { name: 'Agency Relations', href: '/agency-relationships', icon: Link2, roles: ['all'], exclude: ['Agency User'] },
+    { name: 'Fund Tracking', href: '/fund-tracking', icon: TrendingUp, roles: ['all'], exclude: ['Agency User'] },
+    { name: 'Fund Flow', href: '/fund-flow', icon: DollarSign, roles: ['all'], exclude: ['Agency User'] },
     { name: 'Communication', href: '/communication', icon: MessageSquare, roles: ['all'] },
     { name: 'Users', href: '/users', icon: Users, roles: ['Central Administrator'] },
     { name: 'Audit Logs', href: '/audit-logs', icon: FileText, roles: ['Central Administrator', 'Auditor'] },
   ];
 
   const filteredNavigation = navigation.filter(
-    (item) => item.roles.includes('all') || item.roles.includes(user?.role)
+    (item) => {
+      const hasRole = item.roles.includes('all') || item.roles.includes(user?.role);
+      const isExcluded = item.exclude?.includes(user?.role);
+      return hasRole && !isExcluded;
+    }
   );
 
   return (

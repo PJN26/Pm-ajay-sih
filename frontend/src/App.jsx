@@ -16,10 +16,13 @@ import Projects from './pages/Projects';
 import ProjectDetails from './pages/ProjectDetails';
 import CreateProject from './pages/CreateProject';
 import FundFlow from './pages/FundFlow';
+import FundFlowTracking from './pages/FundFlowTracking';
+import AgencyProjectRelationships from './pages/AgencyProjectRelationships';
 import Communication from './pages/Communication';
 import Users from './pages/Users';
 import AuditLogs from './pages/AuditLogs';
 import Profile from './pages/Profile';
+import ExecutingAgencyPortal from './pages/ExecutingAgencyPortal';
 import NotFound from './pages/NotFound';
 
 // Store
@@ -61,6 +64,9 @@ function App() {
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/analytics" element={<EnhancedDashboard />} />
         
+        {/* Executing Agency Portal */}
+        <Route path="/agency-portal" element={<ExecutingAgencyPortal />} />
+        
         {/* Agencies */}
         <Route path="/agencies" element={<Agencies />} />
         <Route path="/agencies/:id" element={<AgencyDetails />} />
@@ -72,6 +78,10 @@ function App() {
         
         {/* Fund Flow */}
         <Route path="/fund-flow" element={<FundFlow />} />
+        <Route path="/fund-tracking" element={<FundFlowTracking />} />
+        
+        {/* Agency-Project Relationships */}
+        <Route path="/agency-relationships" element={<AgencyProjectRelationships />} />
         
         {/* Communication */}
         <Route path="/communication" element={<Communication />} />

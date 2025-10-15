@@ -544,25 +544,16 @@ export const mockAgencies = [
   }
 ];
 
-// Mock Projects Data (50+ projects)
-export const mockProjects = [
-  // ... (I'll continue in the next part with complete projects data)
-];
+// Import detailed project data
+import { 
+  mockProjects, 
+  mockMilestones, 
+  mockDocuments, 
+  mockFundFlows 
+} from './mockProjectsData';
 
-// Mock Milestones Data
-export const mockMilestones = [
-  // ... (will add)
-];
-
-// Mock Documents Data
-export const mockDocuments = [
-  // ... (will add)
-];
-
-// Mock Fund Flow Data
-export const mockFundFlows = [
-  // ... (will add)
-];
+// Re-export for convenience
+export { mockProjects, mockMilestones, mockDocuments, mockFundFlows };
 
 // Mock Notifications
 export const mockNotifications = [

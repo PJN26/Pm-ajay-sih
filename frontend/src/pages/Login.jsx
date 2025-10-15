@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { login } from '../store/slices/authSlice';
-import { LogIn } from 'lucide-react';
+import { LogIn, Building2, User, Shield, Briefcase } from 'lucide-react';
 
 const Login = () => {
   const dispatch = useDispatch();
@@ -22,6 +22,48 @@ const Login = () => {
       [e.target.name]: e.target.value,
     });
   };
+
+  // Quick login function for demo credentials
+  const quickLogin = (username, password) => {
+    setFormData({ username, password });
+    dispatch(login({ username, password }));
+  };
+
+  // Demo credentials
+  const demoAccounts = [
+    {
+      role: 'Central Administrator',
+      icon: Shield,
+      username: 'central_admin',
+      password: 'Admin@123',
+      description: 'Full system access',
+      color: 'blue',
+    },
+    {
+      role: 'State Agency - UP',
+      icon: Building2,
+      username: 'up_nodal',
+      password: 'Admin@123',
+      description: 'State Health Department',
+      color: 'purple',
+    },
+    {
+      role: 'District Agency - Lucknow',
+      icon: User,
+      username: 'district_lucknow',
+      password: 'Admin@123',
+      description: 'District Health Society',
+      color: 'green',
+    },
+    {
+      role: 'Executing Agency',
+      icon: Briefcase,
+      username: 'agency_exec',
+      password: 'Admin@123',
+      description: 'Project execution',
+      color: 'yellow',
+    },
+  ];
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary-50 to-primary-100">
@@ -92,13 +134,51 @@ const Login = () => {
             </button>
           </form>
 
-          {/* Demo Credentials */}
-          <div className="mt-6 p-4 bg-blue-50 rounded-lg">
-            <p className="text-sm font-semibold text-blue-900 mb-2">Demo Credentials:</p>
-            <div className="text-xs text-blue-800 space-y-1">
-              <p><strong>Central Admin:</strong> central_admin / Admin@123</p>
-              <p><strong>State Officer:</strong> up_nodal / Admin@123</p>
-              <p><strong>District Officer:</strong> district_lucknow / Admin@123</p>
+          {/* Demo Credentials - Enhanced */}
+          <div className="mt-8">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-sm font-semibold text-gray-700">Quick Login (Demo)</h3>
+              <span className="text-xs text-gray-500">Click to login</span>
+            </div>
+            
+            <div className="grid grid-cols-1 gap-3">
+              {demoAccounts.map((account) => {
+                const Icon = account.icon;
+                const colorClasses = {
+                  blue: 'bg-blue-50 hover:bg-blue-100 border-blue-200 text-blue-900',
+                  purple: 'bg-purple-50 hover:bg-purple-100 border-purple-200 text-purple-900',
+                  green: 'bg-green-50 hover:bg-green-100 border-green-200 text-green-900',
+                  yellow: 'bg-yellow-50 hover:bg-yellow-100 border-yellow-200 text-yellow-900',
+                };
+                
+                return (
+                  <button
+                    key={account.username}
+                    type="button"
+                    onClick={() => quickLogin(account.username, account.password)}
+                    disabled={loading}
+                    className={`p-3 border-2 rounded-lg transition-all duration-200 text-left ${colorClasses[account.color]} disabled:opacity-50 disabled:cursor-not-allowed`}
+                  >
+                    <div className="flex items-start gap-3">
+                      <Icon className="w-5 h-5 mt-0.5 flex-shrink-0" />
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-semibold truncate">{account.role}</p>
+                        <p className="text-xs opacity-75 truncate">{account.description}</p>
+                        <p className="text-xs opacity-60 mt-1 font-mono">{account.username}</p>
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Additional Info */}
+            <div className="mt-4 p-3 bg-gray-50 rounded-lg border border-gray-200">
+              <p className="text-xs text-gray-600 text-center">
+                <strong>Note:</strong> These are demo credentials for testing purposes.
+                <br />
+                All passwords are: <code className="bg-gray-200 px-1 rounded">Admin@123</code>
+              </p>
             </div>
           </div>
         </div>
