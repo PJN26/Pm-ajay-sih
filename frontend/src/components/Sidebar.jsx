@@ -9,6 +9,7 @@ import {
   Users,
   FileText,
   User,
+  BarChart3,
 } from 'lucide-react';
 
 const Sidebar = () => {
@@ -16,6 +17,7 @@ const Sidebar = () => {
 
   const navigation = [
     { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard, roles: ['all'] },
+    { name: 'Analytics', href: '/analytics', icon: BarChart3, roles: ['all'] },
     { name: 'Agencies', href: '/agencies', icon: Building2, roles: ['all'] },
     { name: 'Projects', href: '/projects', icon: FolderKanban, roles: ['all'] },
     { name: 'Fund Flow', href: '/fund-flow', icon: DollarSign, roles: ['all'] },

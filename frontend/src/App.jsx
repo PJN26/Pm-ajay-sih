@@ -9,6 +9,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 // Pages
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
+import EnhancedDashboard from './pages/EnhancedDashboard';
 import Agencies from './pages/Agencies';
 import AgencyDetails from './pages/AgencyDetails';
 import Projects from './pages/Projects';
@@ -58,6 +59,7 @@ function App() {
       {/* Protected Routes */}
       <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
         <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/analytics" element={<EnhancedDashboard />} />
         
         {/* Agencies */}
         <Route path="/agencies" element={<Agencies />} />
